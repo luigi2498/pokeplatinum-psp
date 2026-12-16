@@ -69,7 +69,7 @@ static Billboard *ov5_021F5C18(FieldEffectManager *param0, int param1, VecFx32 *
 static const OverworldAnimManagerFuncs Unk_ov5_02200B98;
 static const OverworldAnimManagerFuncs Unk_ov5_02200B84;
 static const OverworldAnimManagerFuncs Unk_ov5_02200BAC;
-const BillboardAnim Unk_ov5_02200BC0[];
+static const BillboardAnim Unk_ov5_02200BC0[];
 
 void *ov5_021F5A10(FieldEffectManager *param0)
 {

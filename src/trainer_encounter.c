@@ -80,7 +80,7 @@ static const DistanceFunc sGetMapObjDistToPlayerFuncs[] = {
     [DIR_EAST] = GetDistanceEast
 };
 
-int (*const sApproachingTrainerTask[])(ApproachingTrainerData *);
+static int (*const sApproachingTrainerTask[])(ApproachingTrainerData *);
 
 BOOL FieldSystem_CheckForTrainersWantingBattle(FieldSystem *fieldSystem, BOOL hasTwoAliveMons)
 {

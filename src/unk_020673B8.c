@@ -50,7 +50,7 @@ static void sub_0206762C(MapObject *param0);
 static int sub_02067658(MapObject *param0);
 static int sub_020676D4(MapObject *param0);
 
-void (*const Unk_020EF630[])(MapObject *);
+static void (*const Unk_020EF630[])(MapObject *);
 int (*const Unk_020EF660[])(MapObject *);
 int (*const Unk_020EF690[])(MapObject *);
 

@@ -58,7 +58,7 @@ static void ov5_021F1554(UnkStruct_ov5_021F1388 *param0, int param1);
 
 static const OverworldAnimManagerFuncs Unk_ov5_022002AC;
 static const OverworldAnimManagerFuncs Unk_ov5_02200298;
-const VecFx32 Unk_ov5_022002E4[];
+static const VecFx32 Unk_ov5_022002E4[];
 const fx32 Unk_ov5_02200284[];
 static const int Unk_ov5_02200278[3];
 

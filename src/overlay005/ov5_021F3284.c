@@ -39,7 +39,7 @@ static void ov5_021F32B0(UnkStruct_ov5_021F32B0 *param0);
 static void ov5_021F32F4(UnkStruct_ov5_021F32B0 *param0);
 
 static const OverworldAnimManagerFuncs Unk_ov5_02200588;
-const BillboardAnim Unk_ov5_0220059C[];
+static const BillboardAnim Unk_ov5_0220059C[];
 
 void *ov5_021F3284(FieldEffectManager *param0)
 {

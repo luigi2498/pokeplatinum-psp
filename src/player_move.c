@@ -139,7 +139,7 @@ static const DistortionWorldStepDirection sDistortionStepDirectionCeiling[4] = {
     { 0x1, 0x0, 0x0 }
 };
 
-const TileBehaviorCheck sTileBehaviorCheckTable[];
+static const TileBehaviorCheck sTileBehaviorCheckTable[];
 static int (*const sTileMovementFunctions[6])(PlayerAvatar *, int);
 
 /**

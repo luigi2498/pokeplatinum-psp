@@ -78,7 +78,7 @@ static void ov5_021F2D4C(UnkStruct_ov5_021F2D20 *param0);
 static void ov5_021F2E2C(UnkStruct_ov5_021F2D20 *param0);
 
 static const OverworldAnimManagerFuncs Unk_ov5_022004EC;
-const BillboardAnim Unk_ov5_02200540[];
+static const BillboardAnim Unk_ov5_02200540[];
 const BillboardAnim Unk_ov5_02200558[];
 const BillboardAnim Unk_ov5_02200528[];
 const BillboardAnim Unk_ov5_02200570[];

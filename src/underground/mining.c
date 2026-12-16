@@ -2095,8 +2095,10 @@ static void Mining_DrawBuriedObjects(int buriedObjectCount, BgConfig *bgConfig, 
 
 static void Mining_RandomizeDirtLayers(BgConfig *bgConfig)
 {
-    static const u8 dirtLayer4MapLength = 8;
-    static const u8 dirtLayer6MapLength = 5;
+    enum {
+        dirtLayer4MapLength = 8,
+        dirtLayer6MapLength = 5,
+    };
     static u8 dirtLayer4Map[dirtLayer4MapLength][dirtLayer4MapLength] = {
         { 0, 0, 4, 4, 4, 4, 0, 0 },
         { 0, 4, 4, 4, 4, 4, 4, 0 },

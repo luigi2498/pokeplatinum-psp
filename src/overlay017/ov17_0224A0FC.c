@@ -1,6 +1,6 @@
 #include "overlay017/ov17_0224A0FC.h"
 
-#include <cstdlib>
+#include <stdlib.h>
 #include <nitro.h>
 #include <string.h>
 
