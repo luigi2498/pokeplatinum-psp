@@ -52,7 +52,7 @@ def flags_for(e):
 step = max(1, len(entries) // N)
 sample = entries[::step][:N]
 base = [CC, "-fsyntax-only", "-std=gnu11", "-w", "-fno-strict-aliasing",
-        "-fno-short-enums", "-fsigned-char", "-fmax-errors=10",
+        "-fno-short-enums", "-fsigned-char", "-fms-extensions", "-fmax-errors=10",
         "-Wno-error=implicit-int", "-Wno-error=int-conversion",
         "-Wno-error=incompatible-pointer-types", "-Wno-error=implicit-function-declaration"]
 env = dict(os.environ, LC_ALL="C")
