@@ -7,6 +7,7 @@ import argparse, collections, concurrent.futures as cf, functools, glob, json, o
 ap = argparse.ArgumentParser()
 ap.add_argument("-j", type=int, default=os.cpu_count() or 4)
 ap.add_argument("--nm-only", action="store_true", help="skip compiling; re-scan existing objects")
+ap.add_argument("--libs", action="store_true", help="compile SDK/library sources instead of src/")
 ap.add_argument("only", nargs="*", help="compile only files whose path contains one of these")
 args = ap.parse_args()
 
@@ -21,7 +22,19 @@ os.makedirs(OBJ, exist_ok=True)
 db = json.load(open(os.path.join(ROOT, "build", "compile_commands.json")))
 for e in db:
     e["file"] = os.path.normpath(os.path.join(e["directory"], e["file"]))
-entries = [e for e in db if e["file"].endswith(".c") and e["file"].startswith(ROOT + "/src/")]
+if args.libs:
+    SKIP = ("NitroDWC", "NitroWiFi", "libvct", "libsyscall", "/lib/crypto/", "/lib/gds/", "/lib/ppwlobby/")
+    entries, seen = [], set()
+    for e in db:
+        f, cmd = e["file"], (e.get("command") or " ".join(e.get("arguments", [])))
+        if not f.endswith(".c") or f in seen or f.startswith(ROOT + "/src/") or f.startswith(ROOT + "/build/"):
+            continue
+        if any(k in f for k in SKIP) or "-DSDK_ARM7" in cmd:
+            continue
+        seen.add(f)
+        entries.append(e)
+else:
+    entries = [e for e in db if e["file"].endswith(".c") and e["file"].startswith(ROOT + "/src/")]
 if args.only:
     entries = [e for e in entries if any(o in e["file"] for o in args.only)]
 
@@ -107,6 +120,20 @@ if not args.nm_only:
     print(f"\nCompiled OK: {len(results) - len(fails)}   FAILED: {len(fails)}")
     for f, msg in fails[:25]:
         print(f"  FAIL {f}\n       {msg}")
+    if args.libs:
+        lkey = lambda f: (re.match(r"^(subprojects/[^/]+/libraries/[^/]+|lib/[^/]+)", rel(f)) or re.match(r"^(.*?/[^/]+)", rel(f))).group(1)
+        per = collections.defaultdict(lambda: [0, 0, ""])
+        for f, rc, err in results:
+            st = per[lkey(f)]
+            st[0] += 1
+            if rc:
+                st[1] += 1
+                if not st[2]:
+                    m = E.search(err) or A.search(err)
+                    st[2] = (m.group(0) if m else err)[:170].strip()
+        print("\n--- per-library scorecard (files, failed, first failure) ---")
+        for k, (n, bad, msg) in sorted(per.items()):
+            print(f"{k}: {n} files, {bad} failed" + (f"\n      {msg}" if bad else ""))
     print("\n--- warnings by type ---")
     for flag, c in warn.most_common(12):
         print(f"{c:6d}  -W{flag}")
