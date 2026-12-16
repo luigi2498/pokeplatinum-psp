@@ -125,3 +125,12 @@ compile_commands.json
 
 # CMake
 build-cmake-*/
+
+# PSP port build outputs (never commit these)
+build-psp/
+build-host/
+*.nds
+*.PBP
+*.elf
+*.prx
+*.sav
