@@ -126,7 +126,6 @@
 #include "vars_flags.h"
 #include "wifi_history_save_data.h"
 
-#include "constdata/const_020EA328.h"
 #include "constdata/const_020EA358.h"
 #include "constdata/const_020F2FCC.h"
 #include "constdata/const_020F410C.h"

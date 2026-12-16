@@ -350,7 +350,7 @@ static const FlyAwayTaskFunc sFlyAwayAscendFromPokeballFuncs[];
 static const FlyAwayTaskFunc sFlyPickUpPlayerFuncs[];
 typedef int (*FlyLandingTaskFunc)(FlyLandingEnv *);
 static const FlyLandingTaskFunc sFlyLandingFuncs[];
-int (*const *const FlyLandingAnimFuncCollections[])(FlyLandingEnvExtended *);
+static int (*const *const FlyLandingAnimFuncCollections[])(FlyLandingEnvExtended *);
 static const OverworldAnimManagerFuncs sFlyLandingAnimWrapperFuncs;
 
 static void FlyLanding_InitResourceData(FlyResources *flyResources, int maxSpriteListElements, int resource1Count, int resource2Count, int resource3Count, int resource4Count, int resource1ID, int resource2ID, int resource3ID, int resource4ID)

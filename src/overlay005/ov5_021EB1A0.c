@@ -95,7 +95,7 @@ static void ov5_021EC69C(Billboard *param0, int param1);
 static void ov5_021EC6C0(MapObject *mapObj, Billboard *param1);
 static void ov5_021EC374(MapObject *mapObj, Billboard *param1, int param2);
 
-void (*const Unk_ov5_021FF3D4[])(MapObject *, Billboard *, UnkStruct_ov5_021EB2EC *, int);
+static void (*const Unk_ov5_021FF3D4[])(MapObject *, Billboard *, UnkStruct_ov5_021EB2EC *, int);
 void (*const Unk_ov5_021FF420[])(MapObject *, Billboard *, UnkStruct_ov5_021EB2EC *, int);
 void (*const Unk_ov5_021FF3F8[])(MapObject *, Billboard *, UnkStruct_ov5_021EBA0C *, int);
 static void (*const Unk_ov5_021FF448[11])(MapObject *, Billboard *, UnkStruct_ov5_021EBA0C *, int);
