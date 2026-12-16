@@ -72,8 +72,8 @@ static int sub_0206A034(MapObject *mapObj, UnkStruct_02069F48 *param1);
 static int sub_0206A630(MapObject *mapObj, UnkStruct_0206A47C *param1, int param2);
 
 static int (*const Unk_020EF8D4[])(MapObject *, UnkStruct_02069CA8 *);
-int (*const Unk_020EF8EC[])(MapObject *, UnkStruct_02069F48 *);
-int (*const Unk_020EF8DC[])(MapObject *, UnkStruct_0206A0BC *);
+static int (*const Unk_020EF8EC[])(MapObject *, UnkStruct_02069F48 *);
+static int (*const Unk_020EF8DC[])(MapObject *, UnkStruct_0206A0BC *);
 
 void sub_02069BE0(MapObject *mapObj)
 {

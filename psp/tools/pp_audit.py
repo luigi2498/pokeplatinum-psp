@@ -12,6 +12,9 @@ db = json.load(open(os.path.join(ROOT, "build", "compile_commands.json")))
 for e in db:
     e["file"] = os.path.normpath(os.path.join(e["directory"], e["file"]))
 entries = [e for e in db if e["file"].endswith(".c") and e["file"].startswith(ROOT + "/src/")]
+only = sys.argv[2:]
+if only:
+    entries = [e for e in entries if any(o in e["file"] for o in only)]
 print(f"{len(entries)} game-code entries (of {len(db)} total)")
 if not entries:
     sys.exit("No src/*.c entries found.")

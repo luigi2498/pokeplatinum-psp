@@ -1136,7 +1136,7 @@ static void (*const Unk_ov5_021FF448[11])(
           ov5_021EC0E4
       };
 
-void (*const Unk_ov5_021FF31C[])(MapObject *, Billboard *, UnkStruct_ov5_021EBA0C *, int);
+static void (*const Unk_ov5_021FF31C[])(MapObject *, Billboard *, UnkStruct_ov5_021EBA0C *, int);
 
 static const int Unk_ov5_021FF34C[] = {
     0x0,

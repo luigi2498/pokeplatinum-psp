@@ -102,7 +102,7 @@ static BOOL IsDoneFishing(SysTask *task);
 static int HasCaughtFish(SysTask *task);
 
 static BOOL (*const sFishingActions[])(FishingTask *, PlayerAvatar *, MapObject *);
-const int sRodTypeHookTimingWindow[];
+static const int sRodTypeHookTimingWindow[];
 
 void *FishingContext_Init(FieldSystem *fieldSystem, enum HeapID heapID, enum EncounterFishingRodType rodType)
 {

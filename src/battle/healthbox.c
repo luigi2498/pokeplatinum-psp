@@ -183,7 +183,7 @@ static const SpriteTemplate *HealthBox_ArrowSpriteTemplate(u8 type);
 static void Healthbox_Task_Scroll(SysTask *task, void *data);
 static void Healthbox_Task_LevelUpFlashAnimation(SysTask *task, void *param1);
 void Healthbox_StartBobAnimation(HealthBox *healthbox);
-static void Healthbox_StopBobAnimation(HealthBox *healthbox);
+void Healthbox_StopBobAnimation(HealthBox *healthbox);
 static void Healthbox_Task_Bob(SysTask *task, void *data);
 static void HealthBox_EnableArrow(HealthBox *healthbox, BOOL enable);
 
