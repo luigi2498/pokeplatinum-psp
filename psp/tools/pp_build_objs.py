@@ -23,7 +23,9 @@ db = json.load(open(os.path.join(ROOT, "build", "compile_commands.json")))
 for e in db:
     e["file"] = os.path.normpath(os.path.join(e["directory"], e["file"]))
 if args.libs:
-    SKIP = ("NitroDWC", "NitroWiFi", "libvct", "libsyscall", "/lib/crypto/", "/lib/gds/", "/lib/ppwlobby/")
+    SKIP = ("NitroDWC", "NitroWiFi", "libvct", "libsyscall", "/lib/crypto/", "/lib/gds/", "/lib/ppwlobby/",
+            "/tools/", "/libraries/wm/", "/libraries/wbt/", "/libraries/wfs/", "/libraries/wvr/",
+            "/libraries/mb/", "/libraries/utest/", "/libraries/mcs/")
     entries, seen = [], set()
     for e in db:
         f, cmd = e["file"], (e.get("command") or " ".join(e.get("arguments", [])))
