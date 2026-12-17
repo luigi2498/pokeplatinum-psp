@@ -1,0 +1,15 @@
+# Links the pre-built objects (build-psp/obj) plus generated stubs into an EBOOT.
+# Usage:  make -f Makefile.psp
+TARGET = pokeplat
+PSP_EBOOT_TITLE = Pokemon Platinum (PSP port WIP)
+BUILD_DIR = build-psp
+GAME_OBJS := $(shell find $(BUILD_DIR)/obj -name '*.o' | sort)
+OBJS = psp/platform/psp_main.o $(BUILD_DIR)/stubs_generated.o $(BUILD_DIR)/data_generated.o $(GAME_OBJS)
+CFLAGS = -O2 -G0 -Wall
+CXXFLAGS = $(CFLAGS) -fno-exceptions -fno-rtti
+ASFLAGS = $(CFLAGS)
+LIBS = -lpspdebug -lpspdisplay -lpspctrl -lpsppower -lm
+LDFLAGS += -Wl,--allow-multiple-definition $(shell cat $(BUILD_DIR)/defsyms.flags)
+EXTRA_TARGETS = EBOOT.PBP
+PSPSDK = $(shell psp-config --pspsdk-path)
+include $(PSPSDK)/lib/build.mak

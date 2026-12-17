@@ -8,6 +8,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("-j", type=int, default=os.cpu_count() or 4)
 ap.add_argument("--nm-only", action="store_true", help="skip compiling; re-scan existing objects")
 ap.add_argument("--libs", action="store_true", help="compile SDK/library sources instead of src/")
+ap.add_argument("--shim", action="store_true", help="compile psp/shim/src/*.c with the game flags")
 ap.add_argument("only", nargs="*", help="compile only files whose path contains one of these")
 args = ap.parse_args()
 
@@ -34,6 +35,13 @@ if args.libs:
         if any(k in f for k in SKIP) or "-DSDK_ARM7" in cmd:
             continue
         seen.add(f)
+        entries.append(e)
+elif args.shim:
+    base_e = next(e for e in db if e["file"] == ROOT + "/src/main.c")
+    entries = []
+    for f in sorted(glob.glob(os.path.join(ROOT, "psp", "shim", "src", "*.c"))):
+        e = dict(base_e)
+        e["file"] = f
         entries.append(e)
 else:
     entries = [e for e in db if e["file"].endswith(".c") and e["file"].startswith(ROOT + "/src/")]
