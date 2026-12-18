@@ -11,5 +11,5 @@ run python3 psp/tools/pp_build_objs.py
 run python3 psp/tools/pp_build_objs.py --libs
 run python3 psp/tools/pp_build_objs.py --shim
 run python3 psp/tools/pp_link_report.py
-run make -f Makefile.psp
+run make -f Makefile.psp 'STRIP=psp-strip --strip-debug'
 ls -l EBOOT.PBP

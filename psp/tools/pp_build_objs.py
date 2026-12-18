@@ -26,7 +26,8 @@ for e in db:
 if args.libs:
     SKIP = ("NitroDWC", "NitroWiFi", "libvct", "libsyscall", "/lib/crypto/", "/lib/gds/", "/lib/ppwlobby/",
             "/tools/", "/libraries/wm/", "/libraries/wbt/", "/libraries/wfs/", "/libraries/wvr/",
-            "/libraries/mb/", "/libraries/utest/", "/libraries/mcs/")
+            "/libraries/mb/", "/libraries/utest/", "/libraries/mcs/",
+            "/mi/src/mi_dma.c", "/gx/src/gx_load3d.c")
     entries, seen = [], set()
     for e in db:
         f, cmd = e["file"], (e.get("command") or " ".join(e.get("arguments", [])))

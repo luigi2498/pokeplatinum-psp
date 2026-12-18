@@ -55,6 +55,7 @@ int main(int argc, char **argv)
     int th = sceKernelCreateThread("cb", cb_thread, 0x11, 0xFA0, 0, NULL);
     if (th >= 0) sceKernelStartThread(th, 0, NULL);
     scePowerSetClockFrequency(333, 333, 166);
+    { FILE *lf = fopen("ms0:/pokeplat_trap.log", "w"); if (lf) fclose(lf); }   /* fresh log each run */
     pspDebugScreenInit();
     pspDebugScreenPrintf("pokeplatinum PSP port - entering NitroMain\n");
     NitroMain();
