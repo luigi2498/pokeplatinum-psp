@@ -50,6 +50,14 @@ void psp_stub_trap(const char *name)
     for (;;) sceKernelDelayThread(1000000);
 }
 
+void psp_fatal(const char *msg) __attribute__((noreturn));
+void psp_fatal(const char *msg)
+{
+    pspDebugScreenPrintf("\n\nFATAL: %s\n", msg);
+    log_line("FATAL", msg);
+    for (;;) sceKernelDelayThread(1000000);
+}
+
 int main(int argc, char **argv)
 {
     int th = sceKernelCreateThread("cb", cb_thread, 0x11, 0xFA0, 0, NULL);
