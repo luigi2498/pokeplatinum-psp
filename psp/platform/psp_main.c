@@ -12,8 +12,6 @@ PSP_MAIN_THREAD_STACK_SIZE_KB(512);
 PSP_HEAP_SIZE_KB(-1024);
 
 /* Memory the DS linker script normally provides; referenced via --defsym (see defsyms.flags). */
-char psp_main_arena[6 * 1024 * 1024] __attribute__((aligned(64)));
-char psp_dtcm_area[16 * 1024] __attribute__((aligned(64)));
 
 extern void NitroMain(void);
 
